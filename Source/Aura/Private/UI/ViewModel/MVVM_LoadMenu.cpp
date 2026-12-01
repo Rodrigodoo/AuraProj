@@ -62,12 +62,29 @@ void UMVVM_LoadMenu::SelectSlotButtonPressed(const int32 SlotIndex)
 	// Broadcast that a slot was selected
 	SlotSelectedDelegate.Broadcast();
 	
+	// Cache the Selected Slot
+	SelectedLoadSlot = LoadSlots.FindChecked(SlotIndex);
+	
 	// Broadcast to Slots which should be enabled
 	for (const auto& Slot : LoadSlots)
 	{
 		// Disable the selected button and enable all others
 		Slot.Value->EnableSelectSlotButtonDelegate.Broadcast(Slot.Key != SlotIndex);
 	}
+}
+
+void UMVVM_LoadMenu::DeleteButtonPressed()
+{
+	// Early Exit
+	if (!IsValid(SelectedLoadSlot))
+	{
+		return;
+	}
+	
+	// Delete the Load Slot (If it exists) and set it to vacant and enabled
+	UAuraGameInstance::DeleteSlot(SelectedLoadSlot->LoadSlotName);
+	SelectedLoadSlot->SetLoadSlotStatus(Vacant);
+	SelectedLoadSlot->EnableSelectSlotButtonDelegate.Broadcast(true);
 }
 
 void UMVVM_LoadMenu::LoadData()

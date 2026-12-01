@@ -46,6 +46,10 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void SelectSlotButtonPressed(const int32 SlotIndex);
 	
+	// Process whenever the Delete Button is Pressed
+	UFUNCTION(BlueprintCallable)
+	void DeleteButtonPressed();
+	
 	// Populate the data in the load slot
 	void LoadData();
 private:
@@ -62,4 +66,8 @@ private:
 	// Pointer for the 2 Load Slot
 	UPROPERTY()
 	TObjectPtr<UMVVM_LoadSlot> LoadSlot_2;
+	
+	// The Currently Selected Slot
+	UPROPERTY()
+	TObjectPtr<UMVVM_LoadSlot> SelectedLoadSlot;
 };

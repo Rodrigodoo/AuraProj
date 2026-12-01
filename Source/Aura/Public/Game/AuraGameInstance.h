@@ -32,11 +32,15 @@ public:
 	// Save Game Class for the Load Menu
 	UPROPERTY(EditDefaultsOnly)
 	TSubclassOf<USaveGame> LoadMenuSaveGameClass;
-	
+
 	// Saves the Load Slot Data to Disk
 	void SaveSlotData(UMVVM_LoadSlot* LoadSlot);
+	
+	// Deletes the Load Slot
+	static void DeleteSlot(const FString& LoadSlotName);
 	
 	// Retrieves the Saved Slot Data for a Specific Slot
 	// Returns nullptr if no Save Slot exists
 	UAuraLoadMenuSaveGame* GetSavedSlotData(const FString& SlotName);
+	
 };

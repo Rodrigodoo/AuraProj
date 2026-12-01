@@ -7,6 +7,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "UI/ViewModel/MVVM_LoadSlot.h"
 
+
+
 void UAuraGameInstance::SaveSlotData(UMVVM_LoadSlot* LoadSlot)
 {
 	// Early check
@@ -14,12 +16,9 @@ void UAuraGameInstance::SaveSlotData(UMVVM_LoadSlot* LoadSlot)
 	{
 		return;
 	}
-	// Note: User index should be something like a Steam ID
-	// Therefore we are always checking the save objects by name
-	if (UGameplayStatics::DoesSaveGameExist(LoadSlot->LoadSlotName, 0))
-	{
-		UGameplayStatics::DeleteGameInSlot(LoadSlot->LoadSlotName, 0);
-	}
+	
+	// Delete the Load Slot if it exists
+	DeleteSlot(LoadSlot->LoadSlotName);
 	
 	USaveGame* SavedGameObject = UGameplayStatics::CreateSaveGameObject(LoadMenuSaveGameClass);
 	UAuraLoadMenuSaveGame* LoadMenuSaveGame = Cast<UAuraLoadMenuSaveGame>(SavedGameObject);
@@ -34,6 +33,16 @@ void UAuraGameInstance::SaveSlotData(UMVVM_LoadSlot* LoadSlot)
 	
 	// Save the Load Menu Save Object
 	UGameplayStatics::SaveGameToSlot(LoadMenuSaveGame, LoadSlot->LoadSlotName, 0);
+}
+
+void UAuraGameInstance::DeleteSlot(const FString& LoadSlotName)
+{
+	// Note: User index should be something like a Steam ID
+	// Therefore we are always checking the save objects by name
+	if (UGameplayStatics::DoesSaveGameExist(LoadSlotName, 0))
+	{
+		UGameplayStatics::DeleteGameInSlot(LoadSlotName, 0);
+	}
 }
 
 UAuraLoadMenuSaveGame* UAuraGameInstance::GetSavedSlotData(const FString& SlotName)
