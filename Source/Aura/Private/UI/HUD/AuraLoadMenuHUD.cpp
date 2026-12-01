@@ -25,4 +25,7 @@ void AAuraLoadMenuHUD::BeginPlay()
 	
 	// Initialize the Slot View Models to the Load Slots on the Load menu
 	LoadMenuWidget->BlueprintInitializeWidget();
+	
+	// Load Saved data to Load Slots
+	LoadMenuViewModel->LoadData();
 }

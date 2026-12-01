@@ -24,6 +24,7 @@ public:
 	//~ Start - Recorded Variables
 	
 	// Player Name
+	UPROPERTY()
 	FString PlayerName = FString("Default Name");
 	//~ End - Recorded Variables
 };

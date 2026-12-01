@@ -9,6 +9,17 @@
 // Delegates
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FSetWidgetSwitcherIndexSignature, int32, WidgetSwitcherIndex);
 
+/*
+ * Slot Status Enum
+ */
+UENUM(BlueprintType)
+enum ESlotStatus
+{
+	Vacant,
+	EnterName,
+	Taken
+};
+
 /**
  * Load Slot Base Model-View-ViewModel class
  */
@@ -18,13 +29,9 @@ class AURA_API UMVVM_LoadSlot : public UMVVMViewModelBase
 	GENERATED_BODY()
 	
 public:
-	// Initializes the Slot
-	void InitializeSlot();
-	
-	// The Player Name for this Slot
-	UPROPERTY()
-	FString PlayerName;
-	
+	// Changes the Slot Status
+	void SetLoadSlotStatus(ESlotStatus NewSlotStatus);
+
 	// The Slot Name for this Slot
 	UPROPERTY()
 	FString LoadSlotName;
@@ -33,7 +40,21 @@ public:
 	UPROPERTY()
 	int32 LoadSlotIndex;
 	
+	// The status of this slot
+	UPROPERTY()
+	TEnumAsByte<ESlotStatus> SlotStatus;
+	
 	// Delegate to set Widget Switcher Index 
 	UPROPERTY(BlueprintAssignable)
 	FSetWidgetSwitcherIndexSignature SetWidgetSwitcherIndexDelegate;
+	
+	//~ Begin - Field Notifies
+	// The Player Name for this Slot
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter)
+	FString PlayerName;
+	
+	// player Name Setter and Getter
+	void SetPlayerName(const FString& InPlayerName);
+	FString GetPlayerName() const { return PlayerName; };
+	//~ End - Field Notifies
 };

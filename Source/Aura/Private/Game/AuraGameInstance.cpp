@@ -30,8 +30,22 @@ void UAuraGameInstance::SaveSlotData(UMVVM_LoadSlot* LoadSlot)
 	}
 	
 	// Record the relevant data
-	LoadMenuSaveGame->PlayerName = LoadSlot->PlayerName;
+	LoadMenuSaveGame->PlayerName = LoadSlot->GetPlayerName();
 	
 	// Save the Load Menu Save Object
 	UGameplayStatics::SaveGameToSlot(LoadMenuSaveGame, LoadSlot->LoadSlotName, 0);
+}
+
+UAuraLoadMenuSaveGame* UAuraGameInstance::GetSavedSlotData(const FString& SlotName)
+{
+	// If the Saved slot already exists then return it
+	// Note: User index should be something like a Steam ID
+	// Therefore we are always checking the save objects by name
+	if (UGameplayStatics::DoesSaveGameExist(SlotName, 0))
+	{
+		return Cast<UAuraLoadMenuSaveGame>(UGameplayStatics::LoadGameFromSlot(SlotName, 0));
+	}
+	
+	// Otherwise, return a nullptr
+	return nullptr;
 }

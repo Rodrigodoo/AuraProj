@@ -6,6 +6,7 @@
 #include "Engine/GameInstance.h"
 #include "AuraGameInstance.generated.h"
 
+class UAuraLoadMenuSaveGame;
 class USaveGame;
 class UMVVM_LoadSlot;
 class UAuraAbilityInfoDataAsset;
@@ -34,4 +35,8 @@ public:
 	
 	// Saves the Load Slot Data to Disk
 	void SaveSlotData(UMVVM_LoadSlot* LoadSlot);
+	
+	// Retrieves the Saved Slot Data for a Specific Slot
+	// Returns nullptr if no Save Slot exists
+	UAuraLoadMenuSaveGame* GetSavedSlotData(const FString& SlotName);
 };

@@ -33,11 +33,14 @@ public:
 	
 	// Process whenever a New Game Button is Pressed
 	UFUNCTION(BlueprintCallable)
-	void NewGameButtonPressed(int32 SlotIndex);
+	void NewGameButtonPressed(const int32 SlotIndex);
 	
 	// Process whenever a Select Slot Button is Pressed
 	UFUNCTION(BlueprintCallable)
 	void SelectSlotButtonPressed(int32 SlotIndex);
+	
+	// Populate the data in the load slot
+	void LoadData();
 private:
 	// Map to track all the existing Model Views for the Load Slots
 	UPROPERTY()

@@ -4,6 +4,7 @@
 #include "UI/ViewModel/MVVM_LoadMenu.h"
 
 #include "Game/AuraGameInstance.h"
+#include "Game/AuraLoadMenuSaveGame.h"
 #include "Kismet/GameplayStatics.h"
 #include "UI/ViewModel/MVVM_LoadSlot.h"
 
@@ -41,21 +42,42 @@ void UMVVM_LoadMenu::NewSlotButtonPressed(int32 SlotIndex, const FString& Entere
 	
 	// Set the relevant data to the Load Slot
 	UMVVM_LoadSlot* LoadSlot = LoadSlots.FindChecked(SlotIndex);
-	LoadSlot->PlayerName = EnteredName;
+	LoadSlot->SetPlayerName(EnteredName);
 	
 	// Save the Data to Disk
 	AuraGameInstance->SaveSlotData(LoadSlot);
 	
 	// Initialize this slot
-	LoadSlot->InitializeSlot();
+	LoadSlot->SetLoadSlotStatus(Taken);
 }
 
-void UMVVM_LoadMenu::NewGameButtonPressed(int32 SlotIndex)
+void UMVVM_LoadMenu::NewGameButtonPressed(const int32 SlotIndex)
 {
 	// Broadcast to change to the next widget
-	LoadSlots.FindChecked(SlotIndex)->SetWidgetSwitcherIndexDelegate.Broadcast(1);
+	LoadSlots.FindChecked(SlotIndex)->SetLoadSlotStatus(EnterName);
 }
 
 void UMVVM_LoadMenu::SelectSlotButtonPressed(int32 SlotIndex)
 {
+}
+
+void UMVVM_LoadMenu::LoadData()
+{
+	UAuraGameInstance* AuraGameInstance = Cast<UAuraGameInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	if (!AuraGameInstance)
+	{
+		// Early Check
+		return; 
+	}
+	
+	// Loop through all the Load Slot and fill its data
+	for (const auto& Slot : LoadSlots)
+	{
+		if (UAuraLoadMenuSaveGame* SaveObject = AuraGameInstance->GetSavedSlotData(Slot.Value->LoadSlotName))
+		{
+			// Get its Player Name and set its status to taken
+			Slot.Value->SetPlayerName(SaveObject->PlayerName);
+			Slot.Value->SetLoadSlotStatus(Taken);
+		}
+	}
 }
