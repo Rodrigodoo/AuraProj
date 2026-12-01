@@ -6,6 +6,9 @@
 #include "MVVMViewModelBase.h"
 #include "MVVM_LoadMenu.generated.h"
 
+// Delegates
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FSlotSelectedSignature);
+
 class UMVVM_LoadSlot;
 /**
  * Load Menu Base Model-View-ViewModel class
@@ -19,6 +22,10 @@ public:
 	// Class of MVVM to use when creating View Models
 	UPROPERTY(EditDefaultsOnly)
 	TSubclassOf<UMVVM_LoadSlot> LoadSlotViewModelClass;
+	
+	// Delegate to signal whenever a slot was selected
+	UPROPERTY(BlueprintAssignable)
+	FSlotSelectedSignature SlotSelectedDelegate;
 	
 	// Initializes the Load Slots View Models
 	void InitializeLoadSlots();
