@@ -37,7 +37,7 @@ public:
 	
 	// Process whenever a Select Slot Button is Pressed
 	UFUNCTION(BlueprintCallable)
-	void SelectSlotButtonPressed(int32 SlotIndex);
+	void SelectSlotButtonPressed(const int32 SlotIndex);
 	
 	// Populate the data in the load slot
 	void LoadData();

@@ -57,8 +57,14 @@ void UMVVM_LoadMenu::NewGameButtonPressed(const int32 SlotIndex)
 	LoadSlots.FindChecked(SlotIndex)->SetLoadSlotStatus(EnterName);
 }
 
-void UMVVM_LoadMenu::SelectSlotButtonPressed(int32 SlotIndex)
+void UMVVM_LoadMenu::SelectSlotButtonPressed(const int32 SlotIndex)
 {
+	// Broadcast to Slots which should be enabled
+	for (const auto& Slot : LoadSlots)
+	{
+		// Disable the selected button and enable all others
+		Slot.Value->EnableSelectSlotButtonDelegate.Broadcast(Slot.Key != SlotIndex);
+	}
 }
 
 void UMVVM_LoadMenu::LoadData()

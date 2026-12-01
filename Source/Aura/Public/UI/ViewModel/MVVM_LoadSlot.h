@@ -8,6 +8,7 @@
 
 // Delegates
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FSetWidgetSwitcherIndexSignature, int32, WidgetSwitcherIndex);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FEnableSelectSlotButtonSignature, bool, bEnable);
 
 /*
  * Slot Status Enum
@@ -47,6 +48,10 @@ public:
 	// Delegate to set Widget Switcher Index 
 	UPROPERTY(BlueprintAssignable)
 	FSetWidgetSwitcherIndexSignature SetWidgetSwitcherIndexDelegate;
+	
+	// Delegate to enable select slot button
+	UPROPERTY(BlueprintAssignable)
+	FEnableSelectSlotButtonSignature EnableSelectSlotButtonDelegate;
 	
 	//~ Begin - Field Notifies
 	// The Player Name for this Slot
