@@ -30,6 +30,7 @@ void UAuraGameInstance::SaveSlotData(UMVVM_LoadSlot* LoadSlot)
 	
 	// Record the relevant data
 	LoadMenuSaveGame->PlayerName = LoadSlot->GetPlayerName();
+	LoadMenuSaveGame->MapName = LoadSlot->GetMapName();
 	
 	// Save the Load Menu Save Object
 	UGameplayStatics::SaveGameToSlot(LoadMenuSaveGame, LoadSlot->LoadSlotName, 0);
@@ -57,4 +58,12 @@ UAuraLoadMenuSaveGame* UAuraGameInstance::GetSavedSlotData(const FString& SlotNa
 	
 	// Otherwise, return a nullptr
 	return nullptr;
+}
+
+void UAuraGameInstance::Init()
+{
+	Super::Init();
+	
+	// Add the Default Map
+	Maps.Add(DefaultMapName, DefaultMap);
 }

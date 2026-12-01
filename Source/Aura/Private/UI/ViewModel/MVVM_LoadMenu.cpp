@@ -43,12 +43,11 @@ void UMVVM_LoadMenu::NewSlotButtonPressed(int32 SlotIndex, const FString& Entere
 	// Set the relevant data to the Load Slot
 	UMVVM_LoadSlot* LoadSlot = LoadSlots.FindChecked(SlotIndex);
 	LoadSlot->SetPlayerName(EnteredName);
+	LoadSlot->SetMapName(AuraGameInstance->DefaultMapName);
+	LoadSlot->SetLoadSlotStatus(Taken);
 	
 	// Save the Data to Disk
 	AuraGameInstance->SaveSlotData(LoadSlot);
-	
-	// Initialize this slot
-	LoadSlot->SetLoadSlotStatus(Taken);
 }
 
 void UMVVM_LoadMenu::NewGameButtonPressed(const int32 SlotIndex)
@@ -103,6 +102,7 @@ void UMVVM_LoadMenu::LoadData()
 		{
 			// Get its Player Name and set its status to taken
 			Slot.Value->SetPlayerName(SaveObject->PlayerName);
+			Slot.Value->SetMapName(SaveObject->MapName);
 			Slot.Value->SetLoadSlotStatus(Taken);
 		}
 	}

@@ -32,6 +32,18 @@ public:
 	// Save Game Class for the Load Menu
 	UPROPERTY(EditDefaultsOnly)
 	TSubclassOf<USaveGame> LoadMenuSaveGameClass;
+	
+	// Default level Name
+	UPROPERTY(EditDefaultsOnly)
+	FString DefaultMapName;
+	
+	// Default level
+	UPROPERTY(EditDefaultsOnly)
+	TSoftObjectPtr<UWorld> DefaultMap;
+	
+	// Map of all available levels
+	UPROPERTY(EditDefaultsOnly)
+	TMap<FString, TSoftObjectPtr<UWorld>> Maps;
 
 	// Saves the Load Slot Data to Disk
 	void SaveSlotData(UMVVM_LoadSlot* LoadSlot);
@@ -42,5 +54,8 @@ public:
 	// Retrieves the Saved Slot Data for a Specific Slot
 	// Returns nullptr if no Save Slot exists
 	UAuraLoadMenuSaveGame* GetSavedSlotData(const FString& SlotName);
+
+	// Override of Init
+	virtual void Init() override;
 	
 };

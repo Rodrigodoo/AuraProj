@@ -26,5 +26,9 @@ public:
 	// Player Name
 	UPROPERTY()
 	FString PlayerName = FString("Default Name");
+	
+	// Map Name
+	UPROPERTY()
+	FString MapName = FString("Default Map");
 	//~ End - Recorded Variables
 };

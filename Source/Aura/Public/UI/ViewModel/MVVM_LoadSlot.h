@@ -53,13 +53,22 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FEnableSelectSlotButtonSignature EnableSelectSlotButtonDelegate;
 	
+	// Player Name Setter and Getter
+    void SetPlayerName(const FString& InPlayerName);
+    FString GetPlayerName() const { return PlayerName; };
+	
+	// Map Name Setter and Getter
+	void SetMapName(const FString& InMapName);
+	FString GetMapName() const { return MapName; };
+	
+private:
 	//~ Begin - Field Notifies
 	// The Player Name for this Slot
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter, meta = (AllowPrivateAccess))
 	FString PlayerName;
-	
-	// player Name Setter and Getter
-	void SetPlayerName(const FString& InPlayerName);
-	FString GetPlayerName() const { return PlayerName; };
+
+	// The Map Name for this Slot
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter, meta = (AllowPrivateAccess))
+	FString MapName;
 	//~ End - Field Notifies
 };
