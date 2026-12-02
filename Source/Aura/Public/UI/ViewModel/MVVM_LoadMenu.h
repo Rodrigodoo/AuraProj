@@ -46,6 +46,10 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void SelectSlotButtonPressed(const int32 SlotIndex);
 	
+	// Process whenever the Play Button is Pressed
+	UFUNCTION(BlueprintCallable)
+	void PlayButtonPressed();
+	
 	// Process whenever the Delete Button is Pressed
 	UFUNCTION(BlueprintCallable)
 	void DeleteButtonPressed();

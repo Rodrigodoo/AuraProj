@@ -29,6 +29,6 @@ public:
 	
 	// Map Name
 	UPROPERTY()
-	FString MapName = FString("Default Map");
+	FString MapName = FString("Default Map Name");
 	//~ End - Recorded Variables
 };

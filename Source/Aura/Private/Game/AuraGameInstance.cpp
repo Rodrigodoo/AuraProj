@@ -60,6 +60,15 @@ UAuraLoadMenuSaveGame* UAuraGameInstance::GetSavedSlotData(const FString& SlotNa
 	return nullptr;
 }
 
+void UAuraGameInstance::TravelToMap(UMVVM_LoadSlot* LoadSlot)
+{
+	// Acquire information for later
+	const FString SlotName = LoadSlot->LoadSlotName;
+
+	// Travel to the Map
+	UGameplayStatics::OpenLevelBySoftObjectPtr(LoadSlot, Maps.FindChecked(LoadSlot->GetMapName()));
+}
+
 void UAuraGameInstance::Init()
 {
 	Super::Init();

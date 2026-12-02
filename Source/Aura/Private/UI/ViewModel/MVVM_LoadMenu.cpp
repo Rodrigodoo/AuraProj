@@ -72,6 +72,23 @@ void UMVVM_LoadMenu::SelectSlotButtonPressed(const int32 SlotIndex)
 	}
 }
 
+void UMVVM_LoadMenu::PlayButtonPressed()
+{
+	// Early Exits
+	UAuraGameInstance* AuraGameInstance = Cast<UAuraGameInstance>(UGameplayStatics::GetGameInstance(GetWorld()));
+	if (!AuraGameInstance)
+	{
+		return;
+	}
+	if (!IsValid(SelectedLoadSlot))
+	{
+		return;
+	}
+	
+	// Travel to the map specified on the Load Slot
+	AuraGameInstance->TravelToMap(SelectedLoadSlot);
+}
+
 void UMVVM_LoadMenu::DeleteButtonPressed()
 {
 	// Early Exit

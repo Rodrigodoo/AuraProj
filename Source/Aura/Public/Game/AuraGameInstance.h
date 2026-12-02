@@ -54,6 +54,9 @@ public:
 	// Retrieves the Saved Slot Data for a Specific Slot
 	// Returns nullptr if no Save Slot exists
 	UAuraLoadMenuSaveGame* GetSavedSlotData(const FString& SlotName);
+	
+	// Travel to the map specified on the Load Slot
+	void TravelToMap(UMVVM_LoadSlot* LoadSlot);
 
 	// Override of Init
 	virtual void Init() override;
